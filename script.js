@@ -492,17 +492,16 @@ function stageMusicPlayer() {
     const mm = document.getElementById("miniMusic");
     mm.classList.add("stage");
     mm.classList.remove("hidden");
-    musicPagePlayer.setAttribute("height", "152");
     placeStage();
 }
 
 function dockMusicPlayer() {
     musicStaged = false;
     const mm = document.getElementById("miniMusic");
-    mm.classList.remove("stage", "hidden");
+    mm.classList.remove("stage");
+    mm.classList.add("hidden");
     ["left", "top", "width", "right", "bottom"].forEach(p => { mm.style[p] = ""; });
-    musicPagePlayer.setAttribute("height", "80");
-    document.getElementById("showMiniMusic").classList.remove("visible");
+    document.getElementById("showMiniMusic").classList.add("visible");
 }
 
 
@@ -557,7 +556,6 @@ function startMessage() {
     messageBody.textContent =
         letterMessage.trim();
 
-    miniMusic.classList.remove("hidden");
 }
 
 
