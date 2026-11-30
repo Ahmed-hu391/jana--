@@ -469,6 +469,49 @@ if (musicPagePlayer) {
     musicPagePlayer.setAttribute("height", "152");
 }
 
+/* مشغل الأغنية من ملف song.mp3 (لو الملف موجود بيشتغل بدل Spotify) */
+(function localSong() {
+    if (!miniPlayerFrame || !window.fetch) return;
+    fetch("song.mp3", { method: "HEAD" }).then(function(res) {
+        if (!res.ok) return;
+        var audio = new Audio("song.mp3");
+        audio.loop = true;
+        audio.preload = "auto";
+        audio.setAttribute("playsinline", "");
+        var box = document.createElement("div");
+        box.className = "song-player";
+        box.innerHTML = '<div class="song-title">♫ الأغنية ♡</div>' +
+            '<button type="button" class="song-btn" aria-label="تشغيل / إيقاف">▶</button>' +
+            '<input type="range" class="song-seek" min="0" max="100" step="0.1" value="0" aria-label="التقدم">' +
+            '<div class="song-time">0:00</div>';
+        var btn = box.querySelector(".song-btn"),
+            seek = box.querySelector(".song-seek"),
+            time = box.querySelector(".song-time"),
+            seeking = false;
+        function fmt(t) {
+            t = Math.floor(t || 0);
+            return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+        }
+        btn.addEventListener("click", function() {
+            if (audio.paused) audio.play().catch(function() {});
+            else audio.pause();
+        });
+        audio.addEventListener("play", function() { btn.textContent = "❚❚"; });
+        audio.addEventListener("pause", function() { btn.textContent = "▶"; });
+        audio.addEventListener("timeupdate", function() {
+            time.textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
+            if (!seeking && audio.duration) seek.value = audio.currentTime / audio.duration * 100;
+        });
+        seek.addEventListener("input", function() { seeking = true; });
+        seek.addEventListener("change", function() {
+            if (audio.duration) audio.currentTime = seek.value / 100 * audio.duration;
+            seeking = false;
+        });
+        miniPlayerFrame.appendChild(box);
+        if (musicPagePlayer) musicPagePlayer.remove();
+    }).catch(function() {});
+})();
+
 let musicStaged = false;
 
 function placeStage() {
