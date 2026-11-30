@@ -2995,3 +2995,49 @@ body {
         width: auto
     }
 }
+
+
+/* ---------- مشغل الأغنية (song.mp3) ---------- */
+
+.song-player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 152px;
+    padding: 14px 16px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #2c1725, #5a2d44);
+    color: #fff3e6;
+    direction: rtl
+}
+
+.song-title {
+    font-size: 14px;
+    font-weight: 700
+}
+
+.song-btn {
+    width: 54px;
+    height: 54px;
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(115deg, #b77c8a, #c6a16b);
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    touch-action: manipulation
+}
+
+.song-seek {
+    width: 100%;
+    direction: ltr;
+    accent-color: #e6c58f
+}
+
+.song-time {
+    font-size: 11px;
+    opacity: .8;
+    direction: ltr
+}
